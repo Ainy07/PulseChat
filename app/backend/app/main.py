@@ -7,7 +7,9 @@ from app.api.v1.router import api_v1_router
 from app.core.config import get_settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import get_logger, setup_logging
+from app.db.base import Base
 from app.db.session import engine
+import app.models  # noqa: F401
 from app.redis.client import close_redis_client
 from app.redis.pubsub import pubsub_manager
 
@@ -20,6 +22,8 @@ logger = get_logger(__name__)
 async def lifespan(app: FastAPI):
     """Manage application startup and shutdown resources."""
     logger.info("application_starting", app_name=settings.APP_NAME, env=settings.APP_ENV)
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
     await pubsub_manager.start()
     yield
     await pubsub_manager.stop()
