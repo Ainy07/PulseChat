@@ -18,8 +18,15 @@ export function WebSocketProvider({ children }) {
     let heartbeatTimer = null
 
     const connect = () => {
-      const proto = window.location.protocol === 'https:' ? 'wss' : 'ws'
-      const ws = new WebSocket(`${proto}://${window.location.host}/api/v1/ws?token=${token}`)
+      const apiBase = import.meta.env.VITE_API_BASE_URL
+      let wsBase
+      if (apiBase && apiBase.startsWith('http')) {
+        wsBase = apiBase.replace(/^http/, 'ws').replace(/\/+$/, '')
+      } else {
+        const proto = window.location.protocol === 'https:' ? 'wss' : 'ws'
+        wsBase = `${proto}://${window.location.host}/api/v1`
+      }
+      const ws = new WebSocket(`${wsBase}/ws?token=${token}`)
       wsRef.current = ws
 
       ws.onopen = () => {
