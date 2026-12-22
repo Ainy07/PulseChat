@@ -4,6 +4,26 @@ Full-stack real-time messaging & notification platform built with **React**, **F
 
 ---
 
+## Live Demo & Deployment
+
+- **Frontend (Live App)**: https://pulse-chat-teal-tau.vercel.app
+- **Backend API**: https://pulsechat-backend-jxtu.onrender.com
+- **API Docs (Swagger)**: https://pulsechat-backend-jxtu.onrender.com/docs
+- **Health Check**: https://pulsechat-backend-jxtu.onrender.com/api/v1/health
+
+### Where Each Service Is Deployed
+
+| Component | Platform | Details |
+| --- | --- | --- |
+| **Frontend (React + Vite)** | **Vercel** | Hosted at `pulse-chat-teal-tau.vercel.app` (root: `app/frontend`) |
+| **Backend (FastAPI + WebSockets)** | **Render** | Hosted at `pulsechat-backend-jxtu.onrender.com` (Docker, root: `app/backend`) |
+| **Database (MySQL 8.0)** | **Aiven** | Managed cloud MySQL (`aiomysql` async driver) |
+| **Cache & Pub/Sub (Redis)** | **Upstash** | Serverless TLS Redis for WebSocket Pub/Sub, presence & Celery broker |
+
+> **Note:** On Render's free tier, the backend may spin down after inactivity, so the very first request can take ~30–50 seconds to wake up.
+
+---
+
 ## Features
 
 - **1:1 & Group Chat** — Instant messaging with auto-reconnecting WebSockets
