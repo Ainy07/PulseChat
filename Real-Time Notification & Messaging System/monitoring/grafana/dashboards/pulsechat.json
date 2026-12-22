@@ -1,0 +1,14 @@
+{
+  "title": "PulseChat Observability",
+  "uid": "pulsechat-main",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Active WebSocket Connections",
+      "type": "stat",
+      "targets": [{ "expr": "pulsechat_ws_active_connections", "refId": "A" }]
+    }
+  ]
+}
